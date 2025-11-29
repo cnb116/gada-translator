@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가다(현장) 용어 번역기</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Suit', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { margin-bottom: 20px; color: #FFD700; }
+        input {
+            width: 80%;
+            padding: 15px;
+            font-size: 20px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        #result {
+            font-size: 30px;
+            font-weight: bold;
+            color: #00FF88;
+            min-height: 40px;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔨 현장 용어 번역기</h1>
+    <input type="text" id="searchInput" placeholder="예: 단도리, 나라시, 공구리..." onkeyup="searchWord()">
+    <div id="result">여기에 뜻이 나옵니다</div>
+    
+    <div class="footer">Created by SONESON</div>
+
+    <script>
+        // 여기가 선생님의 지식이 들어가는 곳입니다!
+        const dictionary = {
+            "단도리": "준비, 채비, 단속",
+            "나라시": "평탄화, 땅 고르기",
+            "공구리": "콘크리트 타설",
+            "야리끼리": "할당량 도급 (끝나면 퇴근)",
+            "시마이": "작업 종료, 마감",
+            "반생": "굵은 철선",
+            "데모도": "보조공, 조수",
+            "곰방": "자재 운반",
+            "가베": "벽",
+            "바라시": "해체, 뜯어내기",
+            "노가다": "막일, 육체노동"
+        };
+
+        function searchWord() {
+            let input = document.getElementById("searchInput").value;
+            let resultBox = document.getElementById("result");
+            
+            // 입력된 값이 사전에 있으면 뜻을 보여주고, 없으면 안내 메시지
+            if (dictionary[input]) {
+                resultBox.innerText = dictionary[input];
+                resultBox.style.color = "#00FF88"; // 성공 시 초록색
+            } else {
+                resultBox.innerText = "사전에 없는 단어입니다";
+                resultBox.style.color = "#555"; // 실패 시 회색
+            }
+        }
+    </script>
+
+</body>
+</html>
